@@ -61,3 +61,7 @@ prompts at 3 runs each is 60 short sessions.
   sets `skipMissingElement`, the button-coverage test template requires the step text to name the
   button, and the design checklist requires a named Driver.js version and a look at the page.
 - Each case was run once per configuration, so there is no variance figure.
+
+## Licence
+
+MIT, see `LICENSE`. Driver.js, which the skill installs into the target app, is also MIT and is not included here.
