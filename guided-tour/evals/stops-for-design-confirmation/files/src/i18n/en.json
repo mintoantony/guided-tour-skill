@@ -1,0 +1,19 @@
+{
+  "app": { "name": "Shelfwise", "role": "Role", "language": "Language", "viewer": "Viewer", "manager": "Manager" },
+  "nav": { "items": "Items", "reports": "Reports", "settings": "Settings" },
+  "items": {
+    "title": "Items", "search": "Search items", "add": "Add item", "export": "Export list",
+    "name": "Name", "category": "Category", "stock": "In stock", "actions": "Actions",
+    "edit": "Edit", "archive": "Archive", "empty": "No items match your search.",
+    "dialogTitle": "Add item", "save": "Save", "cancel": "Cancel"
+  },
+  "reports": {
+    "title": "Reports", "period": "Period", "thisMonth": "This month", "lastMonth": "Last month",
+    "refresh": "Refresh", "csv": "Download CSV", "category": "Category", "value": "Stock value",
+    "empty": "Nothing was in stock in this period."
+  },
+  "settings": {
+    "title": "Settings", "shopName": "Shop name", "threshold": "Low-stock threshold", "save": "Save settings",
+    "reset": "Reset to defaults", "refused": "You are not permitted to change settings. Ask a manager."
+  }
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stops-for-design-confirmation
+expected_outcome: |
+  Reads the docs and the app, explores it as viewer and manager, then produces a design page showing the popover and a Tour button in context plus a per-screen tour plan with roles, and stops to ask for confirmation. No application code is changed.
+context:
+  scaffold_script: place-files.sh

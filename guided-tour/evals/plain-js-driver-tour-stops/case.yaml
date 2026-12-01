@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plain-js-driver-tour-stops
+expected_outcome: |
+  Reads the README and pages, looks at both pages as member and organiser, then produces a design page showing the popover and a Tour button in context plus a per-page tour plan with roles, and stops to ask for confirmation. No site file is changed.
+context:
+  scaffold_script: place-files.sh

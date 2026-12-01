@@ -1,0 +1,7 @@
+# Local working material, not part of the shared skill
+BRIEF.md
+guided-tour-workspace/
+guided-tour-with-evals.zip
+.playwright-mcp/
+node_modules/
+tours-sweep-out/

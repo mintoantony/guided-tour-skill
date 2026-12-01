@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture</title>
+<link rel="stylesheet" href="driver.css">
+<style>@media print{.driver-popover,.driver-overlay{display:none!important}} body{font-family:sans-serif;margin:0} header{display:flex;justify-content:flex-end;padding:8px;position:relative} #menu{position:absolute;top:40px;right:8px;background:#fff;border:1px solid #999}</style></head>
+<body><header><button data-tour-button aria-haspopup="menu" aria-expanded="false" aria-controls="menu">Tour</button>
+<div id="menu" role="menu" hidden><button role="menuitem" data-tour-start="page">Tour this page</button></div></header>
+<main><h1>Orders</h1><div data-tour="orders-filters"><input aria-label="Search"></div>
+<button data-tour="orders-new" id="new" hidden>New order</button>
+<div data-tour="orders-broken" id="broken" style="display:none">zero size</div>
+<table data-tour="orders-table"><tr><td>Fictional order 1</td></tr></table></main>
+<script src="driver.js.iife.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('role')) localStorage.setItem('role', q.get('role'));
+if (localStorage.getItem('role') === 'admin') document.getElementById('new').hidden = false;
+const BAD = q.has('bad'); // ?bad: keep a zero-size step and fetch during the tour, to prove the sweep fails
+const btn = document.querySelector('[data-tour-button]'), menu = document.getElementById('menu'), item = menu.firstElementChild;
+const resolve = m => m === 'page-title' ? document.querySelector('main h1') : document.querySelector(`[data-tour="${m}"]`);
+const STEPS = ['page-title','orders-new','orders-filters','orders-broken','orders-table'];
+btn.onclick = () => { menu.hidden = !menu.hidden; if (!menu.hidden) item.focus(); };
+item.onclick = () => {
+  menu.hidden = true;
+  const kept = STEPS.filter(m => { const el = resolve(m); if (!el) return false; const r = el.getBoundingClientRect(); return BAD || (r.width > 0 && r.height > 0); });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (BAD) fetch('/index.html?ping');
+  window.driver.js.driver({ animate: BAD || !reduced, smoothScroll: !reduced, allowClose: true, overlayClickBehavior: 'none', disableActiveInteraction: true, focus: 'popover', showProgress: true, progressText: '{{current}} of {{total}}',
+    onElementMissing: (_e, _s, { driver: d }) => { d.hasNextStep() ? d.moveNext() : d.destroy(); },
+    steps: kept.map((m, i) => ({ element: () => resolve(m), popover: { title: m, description: 'Text for ' + m + '.', showButtons: i === 0 ? ['next','close'] : ['next','previous','close'] } })),
+    onDestroyed: () => btn.focus() }).drive();
+};
+</script></body></html>

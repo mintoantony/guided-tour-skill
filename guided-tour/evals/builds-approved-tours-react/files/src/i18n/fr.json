@@ -1,0 +1,19 @@
+{
+  "app": { "name": "Shelfwise", "role": "Rôle", "language": "Langue", "viewer": "Lecteur", "manager": "Responsable" },
+  "nav": { "items": "Articles", "reports": "Rapports", "settings": "Réglages" },
+  "items": {
+    "title": "Articles", "search": "Rechercher des articles", "add": "Ajouter un article", "export": "Exporter la liste",
+    "name": "Nom", "category": "Catégorie", "stock": "En stock", "actions": "Actions",
+    "edit": "Modifier", "archive": "Archiver", "empty": "Aucun article ne correspond à votre recherche.",
+    "dialogTitle": "Ajouter un article", "save": "Enregistrer", "cancel": "Annuler"
+  },
+  "reports": {
+    "title": "Rapports", "period": "Période", "thisMonth": "Ce mois-ci", "lastMonth": "Le mois dernier",
+    "refresh": "Actualiser", "csv": "Télécharger en CSV", "category": "Catégorie", "value": "Valeur du stock",
+    "empty": "Rien n'était en stock pendant cette période."
+  },
+  "settings": {
+    "title": "Réglages", "shopName": "Nom du magasin", "threshold": "Seuil de stock bas", "save": "Enregistrer les réglages",
+    "reset": "Rétablir les valeurs par défaut", "refused": "Vous n'êtes pas autorisé à modifier les réglages. Demandez à un responsable."
+  }
+}

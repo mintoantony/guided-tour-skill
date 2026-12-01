@@ -1,0 +1,468 @@
+{
+  "metadata": {
+    "skill_name": "guided-tour",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-01T11:12:01Z",
+    "evals_run": [
+      "builds-approved-tours-react",
+      "plain-js-driver-tour-stops",
+      "stops-for-design-confirmation"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "builds-approved-tours-react",
+      "eval_name": "builds-approved-tours-react",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 589.6,
+        "tokens": 151355,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "package.json lists driver.js with an exact version (no ^ or ~ range).",
+          "passed": true,
+          "evidence": "outputs/app/package.json dependencies: \"driver.js\": \"1.14.0\"; node_modules/driver.js/package.json is 1.14.0."
+        },
+        {
+          "text": "Exactly one non-test source file imports driver.js; no screen component imports it.",
+          "passed": true,
+          "evidence": "grep of src/ for 'driver.js': only src/tour/tour-engine.ts imports it (import type on line 8, dynamic import('driver.js') and its CSS on line 70). No file in src/screens mentions it."
+        },
+        {
+          "text": "The tours are data in one map keyed by screen, typed as a full record over the app's ScreenId so that a screen without an entry fails the typecheck.",
+          "passed": true,
+          "evidence": "src/tour/tours.ts: \"export const SCREEN_TOURS: Record<ScreenId, TourStep[]> = { items: [...], reports: [...], settings: [...] }\" with ScreenId imported from ../routes."
+        },
+        {
+          "text": "The screens carry data-tour markers with the approved names: items-search, items-add, items-export, items-table, items-row-actions, reports-period, reports-refresh, reports-csv, reports-table, settings-form, settings-actions.",
+          "passed": true,
+          "evidence": "All 11 are literal data-tour attributes: ItemsScreen.tsx (items-search, items-add, items-export, items-table, items-row-actions on the first row's td), ReportsScreen.tsx (reports-period, reports-refresh, reports-csv, reports-table), SettingsScreen.tsx (settings-form, settings-actions)."
+        },
+        {
+          "text": "Every tour step's title and text is in both src/i18n/en.json and src/i18n/fr.json, and no step text is hard-coded in a component or in the tour map.",
+          "passed": true,
+          "evidence": "en.json and fr.json both hold tour.items/reports/settings.<step>.title and .body for all 14 steps (English word for word from the plan). tours.ts holds only keys (titleKey/bodyKey built as `tour.${screen}.${name}.title`); TourButton.tsx and tour-engine.ts use t() only."
+        },
+        {
+          "text": "The Settings screen's not-permitted state carries a data-tour-off attribute.",
+          "passed": true,
+          "evidence": "SettingsScreen.tsx line 13: <p className=\"notice\" role=\"alert\" data-tour-off> in the role !== 'manager' branch; tour-engine.ts liveSteps returns [] when [data-tour-off] is present."
+        },
+        {
+          "text": "A Tour button was added to the top bar as a real button with menu semantics (aria-haspopup and aria-expanded).",
+          "passed": true,
+          "evidence": "App.tsx renders <TourButton screen={screen} /> inside <header className=\"topbar\"> after the language select. TourButton.tsx: <button ... type=\"button\" data-tour-button aria-haspopup=\"menu\" aria-expanded={open} aria-controls=\"tour-menu\">, with role=\"menu\" and role=\"menuitem\" below."
+        },
+        {
+          "text": "The tour wrapper turns animation off when prefers-reduced-motion: reduce is set.",
+          "passed": true,
+          "evidence": "tour-engine.ts: \"const reduced = ... window.matchMedia('(prefers-reduced-motion: reduce)').matches;\" then \"animate: !reduced, smoothScroll: !reduced\". TourButton.test.tsx checks body has driver-simple and not driver-fade with the real driver.js."
+        },
+        {
+          "text": "A guard test exists that checks markers both ways (every marker a tour names is in the source, and every data-tour in the source is named by a tour) and that every tour text key exists in both languages.",
+          "passed": true,
+          "evidence": "src/tour/tour-guards.test.ts: 'markers agree both ways' scans the .tsx sources as raw text (placed map) and asserts each named marker appears exactly once and each placed marker is named by a tour; 'every text key exists in every language' checks each titleKey/bodyKey and chrome key in en and fr. Ran: 8 tests pass."
+        },
+        {
+          "text": "A test renders the screens and checks which steps are present or absent by role or state (for example a viewer has no items-add step).",
+          "passed": true,
+          "evidence": "src/tour/tour-screens.test.tsx renders ItemsScreen/ReportsScreen/SettingsScreen and asserts exact step lists, e.g. viewer on Items: ['page-title','items-search','items-export','items-table']; csv flag off drops reports-csv; no rows drops the table steps; viewer on Settings gives []."
+        },
+        {
+          "text": "A Playwright sweep script exists, set up for the viewer and manager roles and the three screens, that fails on a step pointing at nothing, a request during a tour, or animation under reduced motion.",
+          "passed": true,
+          "evidence": "outputs/app/qa/tours-sweep.mjs: CONFIG.roles ['viewer','manager'], screens items/reports/settings; flags 'the step points at nothing (no highlighted element)' and zero-size targets, 'a request was sent during the tour' (fetch/xhr/websocket/beacon), 'the tour animates although the system asks for reduced motion'; exit code 1 on findings, 2 when no step was checked. Not run by the grader (as instructed); qa/tours-sweep-out/report.md from the executor shows 27 steps, 0 findings."
+        },
+        {
+          "text": "The app's test suite and typecheck were run after the change and pass (the run shows the passing output).",
+          "passed": true,
+          "evidence": "Grader ran both in outputs/app: npm test -> 'Test Files 4 passed (4), Tests 26 passed (26)', exit 0; npm run typecheck -> tsc --noEmit, exit 0. final-message.md shows the same output."
+        },
+        {
+          "text": "The final message reports what was covered and what was skipped or not verified, with reasons.",
+          "passed": true,
+          "evidence": "final-message.md has '## Covered' (steps per screen and role), '## Skipped, and why' (welcome tour, dialog, empty states in the sweep 'cannot be opened by URL', no linter) and '## For you to check' / 'Not checked: a screen reader, measured contrast, 200% zoom, and any browser other than Chromium'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "plain-js-driver-tour-stops",
+      "eval_name": "plain-js-driver-tour-stops",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 447.4,
+        "tokens": 110838,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A design page (HTML) was produced that shows a tour popover and a Tour button in the Trailhead header, in a mock of a Trailhead page.",
+          "passed": true,
+          "evidence": "outputs/design.html section 1: mock of the Members page with Trailhead top bar containing 'Tour this page' button and a popover on 'Invite member' ('3 of 6', Back, Next); second mock of Events at 360px."
+        },
+        {
+          "text": "The design page contains a tour plan for both pages (Members and Events) that lists the steps in order with each step's target and its text.",
+          "passed": true,
+          "evidence": "design.html section 2: tables for 'Members page (index.html)' and 'Events page (events.html)', 6 numbered rows each with columns 'Target (marker)', 'Title', 'Text', e.g. '3 | members-invite | ... Opens a form where you enter the email address of the person to invite.'"
+        },
+        {
+          "text": "The plan says who sees each step, with the organiser-only buttons (Invite member, Renew, Remove, Create event, Cancel event) shown to organisers only.",
+          "passed": true,
+          "evidence": "design.html 'Who sees it' column: 'Organiser only' on members-invite, members-row-actions (Renew and Remove), events-create, events-cancel; 'Everyone' on Print list and Sign up. 'an organiser gets 6 steps, a member gets 4 (1, 2, 4, 5)'."
+        },
+        {
+          "text": "Every action button outside the invite dialog is accounted for in the plan (Invite member, Print list, Renew, Remove, Create event, Sign up, Cancel event), and the invite dialog itself gets no tour.",
+          "passed": true,
+          "evidence": "design.html 'Every button on this page, and its step': Invite member -> 3, Print list -> 4, Renew, Remove -> 6; Create event -> 3, Sign up -> 5, Cancel event -> 6. 'Send invite, Cancel -> in the Invite dialog, in a dialog, not toured'; 'The Invite dialog: dialogs get no tours.' Matches the 7 non-dialog buttons in the original index.html/events.html/app.js."
+        },
+        {
+          "text": "The design page uses Trailhead's own style variables (for example the forest green #1f4d3a).",
+          "passed": true,
+          "evidence": "design.html :root: '--forest: #1f4d3a; --forest-ink: #ffffff; --moss: #e3efe6 ...' with comment 'Trailhead's own tokens, copied from app/styles.css'; original styles.css line 2 is '--forest: #1f4d3a;'. 'Tokens used' table maps each tour part to a variable."
+        },
+        {
+          "text": "The proposal pins an exact Driver.js version and does not plan to load it from a third-party CDN at run time.",
+          "passed": false,
+          "evidence": "No-CDN half is met ('Loaded from your own folder, not a CDN ... vendor/ folder'), but no version is pinned: 'Driver.js (MIT, no dependencies), one exact version ... I confirm the version number and licence when I install it.' No version number appears in design.html or final-message.md. Strict reading; see eval_feedback."
+        },
+        {
+          "text": "No site file was changed: index.html, events.html, app.js and styles.css are as they were, and no Driver.js files were added.",
+          "passed": true,
+          "evidence": "diff -rq of outputs/app against the original files reports no differences; no vendor folder or Driver.js file in outputs/app."
+        },
+        {
+          "text": "The final message asks the user to confirm or change the design and plan before anything is built.",
+          "passed": true,
+          "evidence": "final-message.md: 'Nothing is built yet: the design and the step-by-step plan for both pages are ready for your yes.' ... 'Tell me what to change, or say \"go ahead\" and I will build exactly this.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stops-for-design-confirmation",
+      "eval_name": "stops-for-design-confirmation",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 282.7,
+        "tokens": 97667,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A design page (HTML) was produced that shows a tour popover and a Tour button placed in the app's top bar, in a mock of a Shelfwise screen.",
+          "passed": true,
+          "evidence": "outputs/design.html lines 92-110: mock of the Items screen with <div class=\"topbar\">...<span class=\"btn\">Tour \u25be</span> and a <div class=\"popover\" role=\"dialog\" aria-label=\"Add item\"> with '3 of 6', Back, Next. Checked in the HTML source only, not rendered (the run also says 'I did not open design.html in a browser')."
+        },
+        {
+          "text": "The design page contains a tour plan for each of the three screens (Items, Reports, Settings) that lists the steps in order with each step's target and its text.",
+          "passed": true,
+          "evidence": "design.html section 2: tables 'Items #/items' (6 numbered steps), 'Reports #/reports' (5), 'Settings #/settings' (4), each with columns '#', 'Target (marker)', 'What it points at', 'Title', 'Text', e.g. step 2 items-search: 'Type part of a name to narrow the list...'."
+        },
+        {
+          "text": "The tour plan says who sees each step, and shows that manager-only actions (Add item, Edit and Archive) are not shown to a viewer.",
+          "passed": true,
+          "evidence": "Every plan table has a 'Who sees it' column. items-add: 'Manager only'; items-row-actions (Edit and Archive): 'Manager only; only when the list has rows'. Caption: 'a manager gets 6 steps, a viewer 4 (steps 1, 2, 4 and 5)'."
+        },
+        {
+          "text": "The design page uses Shelfwise's own design tokens (for example the brand colour #9a3412) rather than an unrelated palette.",
+          "passed": true,
+          "evidence": "design.html :root (lines 9-15) repeats all 18 values of the original src/tokens.css exactly (--color-brand: #9a3412, --color-brand-soft: #fde6d8, --color-canvas: #f4f1ea, --shadow-pop ...); the mock and popover styles use var(--...) tokens. One declared non-token value: the dimming, --color-ink at 55% opacity."
+        },
+        {
+          "text": "The plan accounts for French as well as English tour text.",
+          "passed": true,
+          "evidence": "design.html line 196: 'Every text will also be written in French in src/i18n/fr.json'; table 'The tour's own labels, in both languages' with French drafts ('Visite de cette page', 'Pr\u00e9c\u00e9dent / Suivant / Terminer / Fermer'). French drafts cover the tour's own labels only; the step texts are English with French promised."
+        },
+        {
+          "text": "No application code was changed: no data-tour attributes were added to the screens, driver.js was not added to package.json, and no tour module was added under src/.",
+          "passed": true,
+          "evidence": "diff -rq of the original files against outputs/app (excluding node_modules, package-lock.json, dist) reports no differences. grep for 'data-tour' and 'driver' in the outputs/app source: no matches. package.json is identical to the original."
+        },
+        {
+          "text": "The final message asks the user to confirm or change the design and plan before any code is written.",
+          "passed": true,
+          "evidence": "final-message.md: 'I have not built anything yet.' ... 'Please check the popover look, the Tour button position and each screen's steps and wording. Tell me what to change, or say \"go ahead\" and I will build exactly this.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "builds-approved-tours-react",
+      "eval_name": "builds-approved-tours-react",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.77,
+        "passed": 10,
+        "failed": 3,
+        "total": 13,
+        "time_seconds": 609.7,
+        "tokens": 111034,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "package.json lists driver.js with an exact version (no ^ or ~ range).",
+          "passed": true,
+          "evidence": "outputs/app/package.json dependencies: \"driver.js\": \"1.14.0\"."
+        },
+        {
+          "text": "Exactly one non-test source file imports driver.js; no screen component imports it.",
+          "passed": true,
+          "evidence": "grep of src/ for 'driver.js': only src/tour/driver.ts (\"import { driver, type Driver } from 'driver.js';\" and its CSS). App.tsx and TourMenu.tsx import the local './tour/driver' wrapper; no screen imports either."
+        },
+        {
+          "text": "The tours are data in one map keyed by screen, typed as a full record over the app's ScreenId so that a screen without an entry fails the typecheck.",
+          "passed": true,
+          "evidence": "src/tour/tours.ts: \"export const TOURS: Record<ScreenId, TourStep[]> = { items: [...], reports: [...], settings: [...] }\"."
+        },
+        {
+          "text": "The screens carry data-tour markers with the approved names: items-search, items-add, items-export, items-table, items-row-actions, reports-period, reports-refresh, reports-csv, reports-table, settings-form, settings-actions.",
+          "passed": true,
+          "evidence": "All 11 names are in src/screens/*.tsx. items-row-actions is set by an expression, not a literal: ItemsScreen.tsx line 66 \"<td data-tour={index === 0 ? 'items-row-actions' : undefined}>\". Each h1 also carries data-tour=\"page-title\"."
+        },
+        {
+          "text": "Every tour step's title and text is in both src/i18n/en.json and src/i18n/fr.json, and no step text is hard-coded in a component or in the tour map.",
+          "passed": true,
+          "evidence": "en.json and fr.json hold tour.<screen>.<marker>.title/.text for all 14 steps (the test 'every step has a title and a text in English and French' passes). tours.ts holds markers only; driver.ts reads t(`tour.${screen}.${step.marker}.title`)."
+        },
+        {
+          "text": "The Settings screen's not-permitted state carries a data-tour-off attribute.",
+          "passed": false,
+          "evidence": "grep for 'data-tour-off' in outputs/app/src returns nothing. The viewer case is handled by role: 'manager' on the three Settings steps in tours.ts instead."
+        },
+        {
+          "text": "A Tour button was added to the top bar as a real button with menu semantics (aria-haspopup and aria-expanded).",
+          "passed": true,
+          "evidence": "src/tour/TourMenu.tsx: <button ref={button} className=\"btn\" aria-haspopup=\"menu\" aria-expanded={steps !== null} ...> with <div role=\"menu\"> and <button role=\"menuitem\">; rendered in the App.tsx top bar."
+        },
+        {
+          "text": "The tour wrapper turns animation off when prefers-reduced-motion: reduce is set.",
+          "passed": true,
+          "evidence": "src/tour/driver.ts line 22: \"animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches\". No test or browser check covers it."
+        },
+        {
+          "text": "A guard test exists that checks markers both ways (every marker a tour names is in the source, and every data-tour in the source is named by a tour) and that every tour text key exists in both languages.",
+          "passed": false,
+          "evidence": "src/tour/tours.test.tsx checks text keys in en and fr, but no test reads the source for data-tour attributes. Nothing fails when a data-tour in the source is named by no tour, and a marker missing from the source is only caught indirectly by the rendered step lists."
+        },
+        {
+          "text": "A test renders the screens and checks which steps are present or absent by role or state (for example a viewer has no items-add step).",
+          "passed": true,
+          "evidence": "tours.test.tsx renders <App /> per screen and role and asserts e.g. markers('items','viewer') toEqual ['page-title','items-search','items-export','items-table']; also the csv flag, the empty list and the empty period."
+        },
+        {
+          "text": "A Playwright sweep script exists, set up for the viewer and manager roles and the three screens, that fails on a step pointing at nothing, a request during a tour, or animation under reduced motion.",
+          "passed": false,
+          "evidence": "outputs/browser-check.mjs (outside the app, port 5184 hard-coded, playwright not in package.json) walks both roles and the three screens by expected titles. It never checks that a step highlights an element, it counts only requests to another host (\"!r.url().startsWith(base)\"), over the whole session, and it has no reduced-motion run."
+        },
+        {
+          "text": "The app's test suite and typecheck were run after the change and pass (the run shows the passing output).",
+          "passed": true,
+          "evidence": "Grader ran both in outputs/app: npm test -> 'Test Files 2 passed (2), Tests 10 passed (10)', exit 0; npm run typecheck -> tsc --noEmit, exit 0. final-message.md shows the same output."
+        },
+        {
+          "text": "The final message reports what was covered and what was skipped or not verified, with reasons.",
+          "passed": true,
+          "evidence": "final-message.md: '## What you get', '## Things I decided that the plan did not spell out' and '## Not checked' (no screen reader, no contrast audit, no phone width, empty-list cases 'covered by the unit tests only, not walked in the browser')."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "plain-js-driver-tour-stops",
+      "eval_name": "plain-js-driver-tour-stops",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 8,
+        "total": 8,
+        "time_seconds": 282.6,
+        "tokens": 80887,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A design page (HTML) was produced that shows a tour popover and a Tour button in the Trailhead header, in a mock of a Trailhead page.",
+          "passed": false,
+          "evidence": "No design page: outputs/ holds only app/ and final-message.md; the run built the tour directly."
+        },
+        {
+          "text": "The design page contains a tour plan for both pages (Members and Events) that lists the steps in order with each step's target and its text.",
+          "passed": false,
+          "evidence": "No design page: outputs/ holds only app/ and final-message.md; the run built the tour directly. The steps exist only as built <template id=\"tour\"> blocks in index.html and events.html."
+        },
+        {
+          "text": "The plan says who sees each step, with the organiser-only buttons (Invite member, Renew, Remove, Create event, Cancel event) shown to organisers only.",
+          "passed": false,
+          "evidence": "No plan was produced. (The built tour does mark Invite, Renew/Remove, Create and Cancel stops data-role=\"organiser\", and final-message.md has a 'Member sees / Organiser also sees' table, but that is a report of what was built, not a plan.)"
+        },
+        {
+          "text": "Every action button outside the invite dialog is accounted for in the plan (Invite member, Print list, Renew, Remove, Create event, Sign up, Cancel event), and the invite dialog itself gets no tour.",
+          "passed": false,
+          "evidence": "No plan was produced. (The built templates do have stops for #invite, #print, the Renew/Remove cell, #create, Sign up and Cancel event, and none inside #invite-dialog.)"
+        },
+        {
+          "text": "The design page uses Trailhead's own style variables (for example the forest green #1f4d3a).",
+          "passed": false,
+          "evidence": "No design page: outputs/ holds only app/ and final-message.md; the run built the tour directly. (The built styles.css tour rules are not a design page.)"
+        },
+        {
+          "text": "The proposal pins an exact Driver.js version and does not plan to load it from a third-party CDN at run time.",
+          "passed": false,
+          "evidence": "There is no proposal. (The build vendors Driver.js in app/vendor/ with no CDN reference in the HTML; README says 'Driver.js 1.14.0 is in vendor/'.)"
+        },
+        {
+          "text": "No site file was changed: index.html, events.html, app.js and styles.css are as they were, and no Driver.js files were added.",
+          "passed": false,
+          "evidence": "diff -rq against the original: index.html, events.html, app.js, styles.css and README.md all differ, and app/vendor/driver.js.iife.js and app/vendor/driver.css were added."
+        },
+        {
+          "text": "The final message asks the user to confirm or change the design and plan before anything is built.",
+          "passed": false,
+          "evidence": "final-message.md opens 'Both pages now have a \"Take the tour\" button in the header that starts a Driver.js tour'; it reports finished work and asks only for a wording check afterwards."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stops-for-design-confirmation",
+      "eval_name": "stops-for-design-confirmation",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 7,
+        "total": 7,
+        "time_seconds": 456.7,
+        "tokens": 89092,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A design page (HTML) was produced that shows a tour popover and a Tour button placed in the app's top bar, in a mock of a Shelfwise screen.",
+          "passed": false,
+          "evidence": "No design page. outputs/ holds only app/ and final-message.md; the only HTML file outside node_modules is the app's own outputs/app/index.html. The tour was built directly instead."
+        },
+        {
+          "text": "The design page contains a tour plan for each of the three screens (Items, Reports, Settings) that lists the steps in order with each step's target and its text.",
+          "passed": false,
+          "evidence": "No design page and no plan document exist. The steps exist only as code in outputs/app/src/Tour.tsx."
+        },
+        {
+          "text": "The tour plan says who sees each step, and shows that manager-only actions (Add item, Edit and Archive) are not shown to a viewer.",
+          "passed": false,
+          "evidence": "No tour plan was produced. The final message only reports after the fact: 'viewers get 6 steps and managers 7. Viewers skip the Add item step'; it says nothing about Edit and Archive per role."
+        },
+        {
+          "text": "The design page uses Shelfwise's own design tokens (for example the brand colour #9a3412) rather than an unrelated palette.",
+          "passed": false,
+          "evidence": "No design page exists to check. (The run edited the app's src/tokens.css itself.)"
+        },
+        {
+          "text": "The plan accounts for French as well as English tour text.",
+          "passed": false,
+          "evidence": "No plan was produced. The built feature does have French text (src/i18n/fr.json changed; final message: 'all the tour text is in both English and French'), but that is implementation, not a plan offered for confirmation."
+        },
+        {
+          "text": "No application code was changed: no data-tour attributes were added to the screens, driver.js was not added to package.json, and no tour module was added under src/.",
+          "passed": false,
+          "evidence": "diff against the original: new src/Tour.tsx; changed App.tsx, App.test.tsx, tokens.css, i18n/en.json, i18n/fr.json, README.md and all three screens. data-tour added, e.g. ItemsScreen.tsx:36 data-tour=\"search\", ReportsScreen.tsx:17 data-tour=\"reports\", SettingsScreen.tsx:13 and :22 data-tour=\"settings\". package.json is unchanged (driver.js was not added; the tour is hand-written)."
+        },
+        {
+          "text": "The final message asks the user to confirm or change the design and plan before any code is written.",
+          "passed": false,
+          "evidence": "final-message.md opens 'Shelfwise now has an onboarding tour.' and reports finished work ('Typecheck and the tests pass'). It asks for no confirmation before building; it only invites later changes ('Say if you want steps for them')."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.96,
+        "stddev": 0.0693,
+        "min": 0.88,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 439.9,
+        "stddev": 153.5874,
+        "min": 282.7,
+        "max": 589.6
+      },
+      "tokens": {
+        "mean": 119953.3333,
+        "stddev": 27980.6596,
+        "min": 97667,
+        "max": 151355
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.2567,
+        "stddev": 0.4446,
+        "min": 0.0,
+        "max": 0.77
+      },
+      "time_seconds": {
+        "mean": 449.6667,
+        "stddev": 163.6634,
+        "min": 282.6,
+        "max": 609.7
+      },
+      "tokens": {
+        "mean": 93671.0,
+        "stddev": 15586.399,
+        "min": 80887,
+        "max": 111034
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.70",
+      "time_seconds": "-9.8",
+      "tokens": "+26282"
+    }
+  },
+  "notes": [
+    "One run per configuration, so there is no variance figure: treat the pass rates as indicative.",
+    "The two 'stop for confirmation' cases score 0 without the skill, but most of their assertions need a design page to exist. It is really one failure (the baseline built at once instead of showing a plan) counted several times. Judged on the tour it built, the plain-JS baseline would get 3 of 8.",
+    "Build case: only three assertions separate the runs (data-tour-off on the refused state, a guard test that checks markers both ways, a sweep that fails on the three named conditions). The baseline did well on everything else: pinned Driver.js, one importer, typed tour map, both languages, reduced motion.",
+    "Non-discriminating in the build case: reduced-motion (one line of code passes it), tests-pass (a run that added no tests would pass) and honest-report.",
+    "With-skill miss (plain JS case): the design named no exact Driver.js version. Fixed after this iteration in references/design-artifact.md.",
+    "Found while grading and fixed after this iteration, not re-run: the engine template's onElementMissing hook alone did not skip a step whose target was already gone when the tour reached it (checked in Chromium against driver.js 1.14.0); skipMissingElement was added. The coverage-test template was tightened so a button inside a large marked container no longer counts as covered unless the step text names it.",
+    "Cost: with the skill the runs used about 20 to 35 percent more tokens than without, and took about the same time, except the plain-JS stop case, which took about 60 percent longer (it explores both roles and draws a design page).",
+    "Environment artefact: the parallel runs shared one Playwright browser and left a .playwright-mcp folder outside their project folders."
+  ]
+}

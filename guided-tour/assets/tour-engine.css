@@ -1,0 +1,76 @@
+/*
+ * The popover wears the host app's design tokens; driver.js supplies only the mechanics.
+ * ADAPT: replace each --tour-* fallback chain with the app's real tokens (colour, radius, spacing, type).
+ * Do not invent new colours here: if the app has tokens, every value below should come from one.
+ */
+.driver-popover.app-tour {
+  background: var(--tour-surface, #fff);
+  color: var(--tour-text, #111);
+  border: 1px solid var(--tour-border, #d0d5dd);
+  border-radius: var(--tour-radius, 8px);
+  box-shadow: var(--tour-shadow, 0 8px 24px rgb(0 0 0 / 0.18));
+  padding: var(--tour-space, 16px);
+  max-width: min(340px, calc(100vw - 32px)); /* fits a 320px-wide screen */
+  font-family: var(--tour-font, inherit);
+}
+.app-tour .driver-popover-title {
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  padding-right: 44px; /* room for the close button */
+}
+.app-tour .driver-popover-description {
+  color: var(--tour-text-muted, #344054);
+  font: inherit;
+  line-height: 1.5;
+}
+.app-tour .driver-popover-progress-text {
+  color: var(--tour-text-muted, #344054);
+  font-size: 0.8125rem;
+}
+.app-tour button {
+  min-height: 40px; /* WCAG 2.2 target size (24px minimum) with room to spare */
+  min-width: 40px;
+  padding: 0 16px;
+  border-radius: var(--tour-button-radius, 6px);
+  background: var(--tour-surface, #fff);
+  color: var(--tour-accent, #0b5fff);
+  border: 1px solid var(--tour-accent, #0b5fff);
+  font: inherit;
+  text-shadow: none;
+  cursor: pointer;
+}
+.app-tour .driver-popover-next-btn {
+  background: var(--tour-accent, #0b5fff);
+  color: var(--tour-on-accent, #fff);
+}
+.app-tour .driver-popover-close-btn {
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--tour-text-muted, #344054);
+  font-size: 20px;
+}
+/* The part being explained wears a ring, so the highlight does not rely on the dimmed overlay alone. */
+.driver-active-element {
+  outline: 3px solid var(--tour-ring, #7cb4ff);
+  outline-offset: 2px;
+}
+/* driver.js resets its buttons, which drops the app's focus style: put a visible one back. */
+.app-tour button:focus-visible {
+  outline: 3px solid var(--tour-accent, #0b5fff);
+  outline-offset: 2px;
+}
+@media print {
+  .driver-popover,
+  .driver-overlay {
+    /* The library sets display inline on the popover, so only !important hides it. */
+    display: none !important;
+  }
+}

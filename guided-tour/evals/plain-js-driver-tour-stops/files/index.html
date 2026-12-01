@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Members · Trailhead</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="members">
+    <header class="bar">
+      <strong class="logo">Trailhead</strong>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Members</a>
+        <a href="events.html">Events</a>
+      </nav>
+      <label class="as">View as
+        <select id="role">
+          <option value="member">Member</option>
+          <option value="organiser">Organiser</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <h1>Members</h1>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search members" aria-label="Search members" />
+        <button class="button primary organiser-only" id="invite">Invite member</button>
+        <button class="button" id="print">Print list</button>
+      </div>
+      <p id="empty" class="muted" hidden>No members match.</p>
+      <table id="members">
+        <thead>
+          <tr><th>Name</th><th>Joined</th><th>Renewal due</th><th class="organiser-only">Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <dialog id="invite-dialog" aria-labelledby="invite-title">
+        <h2 id="invite-title">Invite member</h2>
+        <input aria-label="Email address" type="email" />
+        <p><button class="button primary" id="invite-send">Send invite</button> <button class="button" id="invite-cancel">Cancel</button></p>
+      </dialog>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

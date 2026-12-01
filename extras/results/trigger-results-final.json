@@ -1,0 +1,167 @@
+{
+ "description": "Build, fix or extend guided tours inside a web app - product tours, onboarding walkthroughs, in-app walkthroughs, feature tours, coach marks, spotlight or step-by-step popovers that highlight parts of a screen and explain them, a \"Show me around\" or \"Tour this page\" button, Driver.js tours (also when Intro.js, Shepherd or Joyride is mentioned). Invoke this skill FIRST, before reading or exploring the project, for any request about showing users around the UI from within the app itself, including \"users get lost, make the app point at things and explain them\", announcing new features on a screen, tours that differ by role, and existing tours that are broken, point at nothing or lack translations. For React, Vue, Svelte, Angular or plain JS. It reads the docs, explores every screen as every role, shows a design and tour plan and waits for a yes, then builds translated, accessible (WCAG 2.2 AA) tours with guard tests and a browser sweep. Not for written docs, videos, signup wizards, single tooltips or modals.",
+ "passed": 20,
+ "total": 20,
+ "results": [
+  {
+   "query": "we just shipped the new billing dashboard (React + vite, repo is ./apps/billing-web) and support is drowning in 'where do I find invoices' tickets. can you add a guided tour that walks people through the main screens the first time they log in?",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "need a product tour for our vue 3 admin panel before the customer demo on thursday. 6 screens, three roles (agent, supervisor, admin). what's the best way and can you build it",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "Add an onboarding walkthrough to the app in this folder. New hires in the warehouse team don't know what the buttons on the picking screen do.",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "pls add a driver.js tour to src/pages/Dashboard.svelte and the settings page, highlighting the filters and the export button",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "Our PM wants those little popups that highlight parts of the page one after another and explain them, with next/back buttons, like when you first open Notion. Can you add that to our Angular portal?",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "the existing tour on the orders page is broken since the redesign, step 3 points at nothing and the french text is missing. fix it and make sure it can't silently break again",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "can you set up something like intro.js or shepherd for our plain html/js club site so first time visitors get shown around the members page",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "I want a 'Show me around' button in the header of our Next.js app that explains whatever page you're on, and it has to work with a screen reader and in German and English",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "users keep getting lost in the reporting module. I don't want docs, I want the app itself to point at things and explain them step by step. react 18, i18next, vitest. roles: analyst and manager.",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "add coach marks / spotlight tooltips for the three new features on the planner screen (drag to reschedule, bulk assign, export) so existing users notice them after the update",
+   "should_trigger": true,
+   "trigger_rate": 1.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "write the onboarding documentation for new developers joining the team: how to set up the repo, run the tests and where the main modules live. put it in docs/ONBOARDING.md",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "the tooltip on the 'Export' button shows the wrong text when you hover it in the French version, can you find out why? component is src/components/Tooltip.tsx",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "can you give me a tour of this codebase? I just joined and need to understand how the request flows from the router to the database",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "build a multi-step signup wizard for our react app: account details, company info, plan selection, confirmation. with validation on each step and a progress bar",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "record a walkthrough video of the checkout flow on localhost:3000 that I can send to the client, with captions for each step",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "our selenium driver keeps timing out on the login page in CI, here's the stack trace from chromedriver. can you work out what's wrong with the driver setup",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "add a modal dialog that asks users to confirm before deleting a project, with focus trap and escape to close, in our vue app",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "design an email onboarding sequence for new trial users, 5 emails over 14 days, focused on getting them to invite a teammate",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "write playwright tests that walk through every page of the admin app as each role and check nothing throws a console error",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  },
+  {
+   "query": "make a help center page listing FAQs with a search box, content comes from faq.json, react + tailwind",
+   "should_trigger": false,
+   "trigger_rate": 0.0,
+   "runs": 3,
+   "no_answer": 0,
+   "pass": true
+  }
+ ]
+}

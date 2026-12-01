@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Events · Trailhead</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="events">
+    <header class="bar">
+      <strong class="logo">Trailhead</strong>
+      <nav aria-label="Main">
+        <a href="index.html">Members</a>
+        <a href="events.html" aria-current="page">Events</a>
+      </nav>
+      <label class="as">View as
+        <select id="role">
+          <option value="member">Member</option>
+          <option value="organiser">Organiser</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <h1>Events</h1>
+      <div class="tools">
+        <label>Month
+          <select id="month">
+            <option value="next">Next month</option>
+            <option value="later">Later</option>
+          </select>
+        </label>
+        <button class="button primary organiser-only" id="create">Create event</button>
+      </div>
+      <p id="empty" class="muted" hidden>No walks are planned yet.</p>
+      <ul id="events" class="cards"></ul>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

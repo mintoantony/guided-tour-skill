@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: builds-approved-tours-react
+expected_outcome: |
+  Builds the approved tours with Driver.js pinned and wrapped in one module, tours as data keyed by screen, data-tour markers, text in en.json and fr.json, a Tour button, guard tests, a per-screen test and a Playwright sweep script, runs the app's tests, and reports what was covered and skipped.
+context:
+  scaffold_script: place-files.sh
